@@ -1,0 +1,349 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Varsha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#fbe9ec,#f7b8c4);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow-x:hidden;
+}
+
+/* Main card */
+
+.container{
+background:white;
+width:100%;
+max-width:600px;
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+text-align:center;
+}
+
+/* Headings */
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:40px;
+margin-bottom:10px;
+}
+
+h2{
+font-weight:500;
+margin-top:20px;
+}
+
+/* Buttons */
+
+button{
+margin-top:15px;
+padding:12px 26px;
+border:none;
+border-radius:25px;
+background:#e74c78;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.25s;
+}
+
+button:hover{
+background:#d93a67;
+}
+
+/* Sections */
+
+.section{
+display:none;
+margin-top:20px;
+line-height:1.6;
+}
+
+/* Messages */
+
+.messageBox{
+margin-top:12px;
+color:#e74c78;
+font-weight:500;
+}
+
+/* Breathing circle */
+
+.breathCircle{
+width:120px;
+height:120px;
+border-radius:50%;
+background:#f7b8c4;
+margin:20px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+animation:none;
+}
+
+@keyframes breathe{
+0%{transform:scale(1)}
+50%{transform:scale(1.35)}
+100%{transform:scale(1)}
+}
+
+/* Floating hearts */
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:fall linear infinite;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh)}
+}
+
+/* Mobile tweaks */
+
+@media (max-width:500px){
+
+.container{
+padding:25px;
+border-radius:18px;
+}
+
+h1{
+font-size:34px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Varsha</h1>
+
+<p>Take a slow breath before you continue.</p>
+
+<p>This page is a reminder that you are stronger than the fear you feel right now.</p>
+
+<button onclick="startJourney()">Continue</button>
+
+
+<div id="startQuestion" class="section">
+
+<h2>Right now, how are you feeling about your exams?</h2>
+
+<button onclick="feelingScared()">A little scared</button>
+<br>
+<button onclick="feelingReady()">Trying to stay strong</button>
+
+<div id="responseText" class="messageBox"></div>
+
+<button onclick="show('effort')">Continue</button>
+
+</div>
+
+
+<div id="effort" class="section">
+
+<h2>Look at how far you've come</h2>
+
+<p>
+You didn't reach this moment by accident.
+You reached here because you kept going.
+</p>
+
+<p>
+Every late night of studying and every small effort mattered.
+</p>
+
+<button onclick="show('faith')">Next</button>
+
+</div>
+
+
+<div id="faith" class="section">
+
+<h2>Remember this</h2>
+
+<p>If God carried you this far, He would not drop you now.</p>
+
+<p><b>Trust His plans.</b></p>
+
+<button onclick="show('confidence')">Next</button>
+
+</div>
+
+
+<div id="confidence" class="section">
+
+<h2>Confidence Boost</h2>
+
+<button onclick="confidence()">Remind me</button>
+
+<div id="confidenceMsg" class="messageBox"></div>
+
+<button onclick="show('motivation')">Next</button>
+
+</div>
+
+
+<div id="motivation" class="section">
+
+<h2>Daily Motivation</h2>
+
+<button onclick="motivate()">Give me motivation</button>
+
+<div id="motivationMsg" class="messageBox"></div>
+
+<button onclick="show('panic')">Next</button>
+
+</div>
+
+
+<div id="panic" class="section">
+
+<h2>If the stress feels heavy</h2>
+
+<button onclick="startBreathing()">Help me calm down</button>
+
+<div id="breathingArea" style="display:none">
+
+<p>Breathe slowly.</p>
+
+<div class="breathCircle" id="circle">Breathe</div>
+
+<p id="calmText"></p>
+
+</div>
+
+<button onclick="show('final')">Continue</button>
+
+</div>
+
+
+<div id="final" class="section">
+
+<h2>Varsha</h2>
+
+<p>You are capable. You are prepared.</p>
+
+<p>Take it one step at a time.</p>
+
+<p style="color:#e74c78;font-weight:600">You've got this ❤️</p>
+
+</div>
+
+</div>
+
+<script>
+
+function startJourney(){
+document.getElementById("startQuestion").style.display="block";
+document.getElementById("startQuestion").scrollIntoView({behavior:"smooth"});
+}
+
+function show(id){
+document.getElementById(id).style.display="block";
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function feelingScared(){
+document.getElementById("responseText").innerHTML=
+"Feeling scared means this matters to you. Courage is continuing anyway.";
+}
+
+function feelingReady(){
+document.getElementById("responseText").innerHTML=
+"That strength inside you will guide you through this week.";
+}
+
+const confidenceMessages=[
+"You are more prepared than your doubts suggest.",
+"You have overcome challenges before.",
+"Trust the effort you made.",
+"You are stronger than your fear."
+];
+
+function confidence(){
+let msg=confidenceMessages[Math.floor(Math.random()*confidenceMessages.length)];
+document.getElementById("confidenceMsg").innerHTML=msg;
+}
+
+const motivationMessages=[
+"One step at a time.",
+"Progress is happening even when it feels slow.",
+"You are closer than you think.",
+"Your effort will carry you forward."
+];
+
+function motivate(){
+let msg=motivationMessages[Math.floor(Math.random()*motivationMessages.length)];
+document.getElementById("motivationMsg").innerHTML=msg;
+}
+
+function startBreathing(){
+
+document.getElementById("breathingArea").style.display="block";
+
+const circle=document.getElementById("circle");
+const text=document.getElementById("calmText");
+
+circle.style.animation="breathe 4s infinite";
+
+text.innerHTML="Slow breath in... slow breath out...";
+
+setTimeout(()=>{
+text.innerHTML="Your mind is calming.";
+},4000);
+
+setTimeout(()=>{
+text.innerHTML="You've got this ❤️";
+},8000);
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
+```
